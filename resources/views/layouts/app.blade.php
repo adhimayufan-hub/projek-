@@ -8,7 +8,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
             <style>
-        
+        /* ... (kode style sebelumnya biarkan saja) ... */
+
+        /* 1. Animasi Fade In Up (Muncul dari bawah) */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -24,6 +26,7 @@
             animation: fadeInUp 0.8s ease-out forwards;
         }
 
+        /* 2. Animasi Hover untuk Kartu Game */
         .game-card-hover {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -32,6 +35,7 @@
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
+        /* 3. Efek Tombol (Sudah ada sebelumnya, kita perhalus) */
         .btn-maroon { 
             background-color: #7A0F1F; 
             color: white; 
@@ -57,10 +61,12 @@
     <nav class="bg-white shadow-sm sticky top-0 z-50 py-3">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
             
+            <!-- Logo -->
             <a href="/" class="flex items-center gap-3">
                 <img src="{{ asset('images/Red Logo.png') }}" alt="Table Tales Logo" class="h-14 md:h-16 w-auto">
             </a>
             
+            <!-- Menu Desktop (Tengah) -->
             <div class="hidden md:flex gap-8 font-medium text-sm text-[#2C1E16]">
                 <a href="/" class="hover:text-[#7A0F1F]">{{ __('messages.home') }}</a>
                 <a href="/katalog" class="hover:text-[#7A0F1F]">{{ __('messages.catalog') }}</a>
@@ -68,6 +74,7 @@
                 <a href="/cek-status" class="hover:text-[#7A0F1F]">{{ __('messages.check_status') }}</a>
             </div>
 
+            <!-- Bagian Kanan: Bahasa & Tombol (Desktop) -->
             <div class="hidden md:flex items-center gap-6">
                 <!-- Bahasa -->
                 <div class="flex items-center gap-1 text-sm font-semibold">
@@ -76,11 +83,13 @@
                     <a href="{{ route('lang.switch', 'en') }}" class="{{ app()->getLocale() == 'en' ? 'text-[#7A0F1F] underline' : 'text-gray-500 hover:text-[#7A0F1F]' }}">EN</a>
                 </div>
                 
+                <!-- HANYA SATU TOMBOL RESERVASI -->
                 <a href="/reservasi" class="btn-maroon px-6 py-2 rounded-full font-semibold text-sm">
                     {{ __('messages.book_now') }}
                 </a>
             </div>
 
+            <!-- Tombol Hamburger (Hanya Muncul di Mobile) -->
             <button id="mobile-menu-btn" class="md:hidden text-[#7A0F1F] focus:outline-none">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -88,6 +97,7 @@
             </button>
         </div>
 
+        <!-- Menu Dropdown Mobile (Tersembunyi secara default) -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1">
             <a href="/" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.home') }}</a>
             <a href="/katalog" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.catalog') }}</a>
@@ -107,6 +117,7 @@
         </div>
     </nav>
 
+    <!-- Konten Utama -->
     <main class="flex-grow">
         @yield('content')
     </main>
@@ -115,11 +126,13 @@
     <footer class="bg-[#2C1E16] text-gray-300 py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8">
             
+            <!-- Kolom 1: Brand -->
             <div class="md:col-span-1">
                 <img src="{{ asset('images/Cream Logo.png') }}" alt="Table Tales Logo" class="h-16 w-auto mb-4">
                 <p class="text-sm text-gray-400">Board Game and Mahjong Cafe Kediri. Tempat nongkrong asik dengan koleksi game lengkap.</p>
             </div>
 
+            <!-- Kolom 2: Navigasi Cepat (BARU) -->
             <div>
                 <h4 class="text-white font-bold mb-4">Navigasi Cepat</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
@@ -130,6 +143,7 @@
                 </ul>
             </div>
 
+            <!-- Kolom 3: Kontak & Lokasi -->
             <div>
                 <h4 class="text-white font-bold mb-4">Kontak & Lokasi</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
@@ -139,6 +153,7 @@
                 </ul>
             </div>
 
+            <!-- Kolom 4: Jam Operasional -->
             <div>
                 <h4 class="text-white font-bold mb-4">Jam Operasional</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
@@ -153,6 +168,7 @@
         </div>
     </footer>
 
+    <!-- Script untuk Toggle Menu Mobile -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const btn = document.getElementById('mobile-menu-btn');

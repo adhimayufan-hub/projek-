@@ -1,13 +1,9 @@
 <?php
 use Illuminate\Support\Facades\Route;
-<<<<<<< HEAD
-use App\Http\Controllers\ReservasiController;
-=======
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\ReservasiController;
 use App\Http\Controllers\Admin\DashboardController;
->>>>>>> e84ebd2ea2fd2e1bcb29487a5737eae872f0259b
 
 // Rute Pelanggan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -17,20 +13,15 @@ Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservas
 Route::get('/cek-status', [ReservasiController::class, 'cekForm'])->name('reservasi.cek');
 Route::post('/cek-status', [ReservasiController::class, 'cekStatus'])->name('reservasi.cek.post');
 
-// Rute Admin
+// Rute Admin (Dilindungi Auth)
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    // Pastikan rute ini memiliki nama 'admin.dashboard'
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
+    // Rute update status yang tadi
     Route::patch('/reservasi/{reservasi}/status', [DashboardController::class, 'updateStatus'])->name('reservasi.updateStatus');
 });
 
-<<<<<<< HEAD
-Route::get('/reservasi', [ReservasiController::class, 'index'])
-    ->name('reservasi.index');
-
-Route::post('/reservasi', [ReservasiController::class, 'store'])
-    ->name('reservasi.store');
-=======
 Route::get('/reservasi/invoice/{id}', [ReservasiController::class, 'invoice'])->name('reservasi.invoice');
 
 // Rute untuk ganti bahasa
@@ -47,17 +38,18 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     Route::get('/reservasi/{reservasi}', [DashboardController::class, 'show'])->name('reservasi.show');
     
+    // TAMBAHKAN BARIS INI UNTUK CRUD GAME
     Route::resource('games', \App\Http\Controllers\Admin\GameController::class);
 });
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    
+    // ... (rute sebelumnya)
     Route::resource('games', \App\Http\Controllers\Admin\GameController::class);
     
-    
+    // TAMBAHKAN INI
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriGameController::class);
 
-        
+        // TAMBAHKAN INI
     Route::get('/riwayat-reservasi', [DashboardController::class, 'riwayat'])->name('reservasi.riwayat');
 
 });
@@ -66,13 +58,14 @@ Route::get('/reservasi/{reservasi}', [DashboardController::class, 'show'])->name
 
 Route::get('/katalog/{id}', [KatalogController::class, 'show'])->name('katalog.show');
 
-
+    
+    // TAMBAHKAN INI
     Route::get('/riwayat-reservasi', [DashboardController::class, 'riwayat'])->name('reservasi.riwayat');
 
-
+// TAMBAHKAN KODE INI DI BAGIAN PALING BAWAH (di luar group)
+// Ini untuk menangkap rute 'dashboard' yang dicari oleh Breeze setelah login
 Route::get('/dashboard', function () {
     return redirect()->route('admin.dashboard');
 })->middleware(['auth'])->name('dashboard');
 
 require __DIR__.'/auth.php';
->>>>>>> e84ebd2ea2fd2e1bcb29487a5737eae872f0259b
