@@ -1,9 +1,13 @@
 <?php
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
+use App\Http\Controllers\ReservasiController;
+=======
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\ReservasiController;
 use App\Http\Controllers\Admin\DashboardController;
+>>>>>>> e84ebd2ea2fd2e1bcb29487a5737eae872f0259b
 
 // Rute Pelanggan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -20,6 +24,13 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::patch('/reservasi/{reservasi}/status', [DashboardController::class, 'updateStatus'])->name('reservasi.updateStatus');
 });
 
+<<<<<<< HEAD
+Route::get('/reservasi', [ReservasiController::class, 'index'])
+    ->name('reservasi.index');
+
+Route::post('/reservasi', [ReservasiController::class, 'store'])
+    ->name('reservasi.store');
+=======
 Route::get('/reservasi/invoice/{id}', [ReservasiController::class, 'invoice'])->name('reservasi.invoice');
 
 // Rute untuk ganti bahasa
@@ -64,3 +75,4 @@ Route::get('/dashboard', function () {
 })->middleware(['auth'])->name('dashboard');
 
 require __DIR__.'/auth.php';
+>>>>>>> e84ebd2ea2fd2e1bcb29487a5737eae872f0259b
