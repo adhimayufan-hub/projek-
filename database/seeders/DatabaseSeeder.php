@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,11 +11,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Memanggil semua seeder yang dibutuhkan
+        $this->call([
+            AdminSeeder::class,       // Untuk membuat akun admin
+             // Untuk membuat kategori (Family, Party, dll)
+            GameListSeeder::class,    // Untuk memasukkan 80+ game dari klien
+             // Untuk kategori makanan/minuman
+                    // Untuk data menu makanan/minuman
         ]);
     }
 }

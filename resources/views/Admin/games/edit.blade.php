@@ -3,8 +3,10 @@
 @section('content')
 <div class="p-6 max-w-2xl mx-auto">
     <h1 class="text-2xl font-bold text-[#7A0F1F] mb-6">Edit Game: {{ $game->nama }}</h1>
+    
     <form action="{{ route('admin.games.update', $game->id) }}" method="POST" class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        @csrf @method('PUT')
+        @csrf @method('PUT') <!-- PENTING UNTUK EDIT -->
+
         <div class="mb-6">
             <label class="block font-medium mb-2">Foto Game Saat Ini</label>
             @if($game->foto)
@@ -12,9 +14,12 @@
             @else
                 <p class="text-sm text-gray-500 mb-2">Belum ada foto.</p>
             @endif
+            
             <label class="block font-medium mb-2">Ganti Foto (Opsional)</label>
             <input type="file" name="foto" accept="image/*" class="w-full border rounded-lg p-3">
         </div>
+
+
         <div class="mb-4">
             <label class="block font-medium mb-2">Nama Game</label>
             <input type="text" name="nama" value="{{ $game->nama }}" class="w-full border rounded-lg p-3" required>
