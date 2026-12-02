@@ -25,7 +25,7 @@
                         <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-gray-400 bg-[#F5ECE1]">
-                            <span class="text-sm font-medium">No Image</span>
+                            <span class="text-sm font-medium">{{ __('messages.no_image') }}</span>
                         </div>
                     @endif
                     
@@ -39,8 +39,8 @@
                 <div class="p-5">
                     <h3 class="text-xl font-bold text-[#7A0F1F]">{{ $game->nama }}</h3>
                     <p class="text-sm text-[#8B6E5A] mt-2">
-                        👥 {{ $game->min_pemain }}-{{ $game->max_pemain }} Pemain <br>
-                        ⏱ {{ $game->durasi_menit }} Menit <br>
+                        👥 {{ $game->min_pemain }}-{{ $game->max_pemain }} {{ __('messages.players') }} <br>
+                        ⏱ {{ $game->durasi_menit }} {{ __('messages.minutes') }} <br>
                         🎂 {{ $game->age }} | ⚙️ {{ $game->difficulty }} <br>
                         🏷️ {{ $game->type }}
                     </p>

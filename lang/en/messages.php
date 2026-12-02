@@ -85,4 +85,23 @@ return [
     'visit_type_label' => 'Visit Type',
     'total_people' => 'Total People',
     'status' => 'Status',
+
+    'visit_hangout' => 'Just Hanging Out',
+    'err_closing_hours' => 'Reservation time exceeds opening hours (Closes at :hour:00)',
+    'err_table_full' => 'Sorry, all tables are booked at that time. Please choose another time.',
+
+    'back_to_catalog' => 'Back to Catalog',
+    'no_image' => 'No Image',
+    'no_description' => 'No description for this game yet.',
+    'reserve_this_game' => 'Reserve & Play This Game',
+    'booking_code_placeholder' => 'Example: TT-A1B2C',
+    'booker_name' => 'Booker Name',
+    'people_count' => ':count People',
+    'status_diterima' => 'ACCEPTED',
+    'status_ditolak' => 'REJECTED',
+    'status_msg_pending' => 'Your reservation is awaiting admin confirmation.',
+    'status_msg_accepted' => 'Your reservation is confirmed! Please arrive on schedule.',
+    'status_msg_rejected' => 'Sorry, your reservation was declined. Please contact the admin.',
+    'booking_not_found' => 'Booking code :code was not found. Please make sure the code is correct.',
+
 ];

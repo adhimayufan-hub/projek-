@@ -31,7 +31,7 @@ class ReservasiController extends Controller
         // Senin-Kamis (1-4): Tutup jam 22.00. Jumat-Minggu (5,6,0): Tutup jam 00.00
         $jamTutup = ($hari >= 1 && $hari <= 4) ? 22 : 24; 
         if ($jam->hour >= $jamTutup) {
-            return back()->withErrors(['jam_mulai' => 'Jam reservasi melebihi jam operasional (Tutup: ' . $jamTutup . '.00)'])->withInput();
+            return back()->withErrors(['jam_mulai' => __('messages.err_closing_hours', ['hour' => $jamTutup])])->withInput();
         }
 
         // 2: VALIDASI KAPASITAS MEJA
@@ -43,7 +43,7 @@ class ReservasiController extends Controller
             ->count();
 
         if ($bentrok >= 11) {
-            return back()->withErrors(['jam_mulai' => 'Maaf, meja pada jam tersebut sudah penuh. Silakan pilih jam lain.'])->withInput();
+            return back()->withErrors(['jam_mulai' => __('messages.err_table_full')])->withInput();
         }
 
         // Simpan Data
