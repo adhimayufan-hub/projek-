@@ -49,4 +49,27 @@ return [
     'search_reservation' => 'Cari Reservasi',
     'invoice_title' => 'Invoice Reservasi',
     'print_invoice' => 'Cetak / Simpan PDF',
+
+    'visit_hangout' => 'Nongkrong Saja',
+    'err_closing_hours' => 'Jam reservasi melebihi jam operasional (Tutup: :hour.00)',
+    'err_table_full' => 'Maaf, meja pada jam tersebut sudah penuh. Silakan pilih jam lain.',
+
+    'back_to_catalog' => 'Kembali ke Katalog',
+    'no_image' => 'Tanpa Gambar',
+    'no_description' => 'Belum ada deskripsi untuk game ini.',
+    'reserve_this_game' => 'Reservasi & Mainkan Game Ini',
+    'booking_code_placeholder' => 'Contoh: TT-A1B2C',
+    'booker_name' => 'Nama Pemesan',
+    'date_and_time' => 'Tanggal & Jam',
+    'detail_reservation' => 'Detail Reservasi',
+    'people_count' => ':count Orang',
+    'status_pending' => 'MENUNGGU',
+    'status_diterima' => 'DITERIMA',
+    'status_ditolak' => 'DITOLAK',
+    'status_msg_pending' => 'Reservasi Anda sedang menunggu konfirmasi admin.',
+    'status_msg_accepted' => 'Reservasi Anda telah dikonfirmasi! Silakan datang sesuai jadwal.',
+    'status_msg_rejected' => 'Mohon maaf, reservasi Anda ditolak. Silakan hubungi admin.',
+    'booking_not_found' => 'Kode booking :code tidak ditemukan. Pastikan kode sudah benar.',
+
+
 ];

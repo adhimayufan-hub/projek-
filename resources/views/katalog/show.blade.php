@@ -4,7 +4,7 @@
 <div class="max-w-5xl mx-auto px-4 py-16 min-h-screen">
     <!-- Tombol Kembali -->
     <a href="/katalog" class="text-sm font-semibold text-[#7A0F1F] hover:underline mb-6 inline-block">
-        &larr; Kembali ke Katalog
+        &larr; {{ __('messages.back_to_catalog') }}
     </a>
 
     <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col md:flex-row">
@@ -14,7 +14,7 @@
                 <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="w-full h-full object-cover">
             @else
                 <div class="w-full h-full flex items-center justify-center text-gray-400 bg-[#F5ECE1]">
-                    <span>No Image</span>
+                    <span>{{ __('messages.no_image') }}</span>
                 </div>
             @endif
         </div>
@@ -25,16 +25,16 @@
             <h1 class="text-4xl font-bold text-[#7A0F1F] mb-4">{{ $game->nama }}</h1>
             
             <div class="flex gap-4 mb-6 text-sm font-medium text-[#8B6E5A]">
-                <span class="bg-[#F7F0DC] px-3 py-1 rounded-full">👥 {{ $game->min_pemain }}-{{ $game->max_pemain }} Pemain</span>
-                <span class="bg-[#F7F0DC] px-3 py-1 rounded-full">⏱ {{ $game->durasi_menit }} Menit</span>
+                <span class="bg-[#F7F0DC] px-3 py-1 rounded-full">👥 {{ $game->min_pemain }}-{{ $game->max_pemain }} {{ __('messages.players') }}</span>
+                <span class="bg-[#F7F0DC] px-3 py-1 rounded-full">⏱ {{ $game->durasi_menit }} {{ __('messages.minutes') }}</span>
             </div>
 
             <p class="text-gray-600 leading-relaxed mb-8">
-                {{ $game->deskripsi ?? 'Belum ada deskripsi untuk game ini.' }}
+                {{ $game->deskripsi ?? __('messages.no_description') }}
             </p>
 
             <a href="/reservasi" class="bg-[#7A0F1F] hover:bg-[#5a0b16] text-white text-center py-3 rounded-xl font-bold transition duration-300">
-                Reservasi & Mainkan Game Ini
+                {{ __('messages.reserve_this_game') }}
             </a>
         </div>
     </div>
