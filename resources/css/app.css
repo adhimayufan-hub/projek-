@@ -1,4 +1,149 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =====================================================================
+   TABLE TALES - ANIMASI
+   Semua aturan di bawah hanya berlaku untuk halaman publik (body.tt-site)
+   kecuali yang ditandai "global".
+   ===================================================================== */
+
+/* ---------- Keyframes (global) ---------- */
+@keyframes fadeInUp   { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes revealUp   { from { opacity: 0; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes navDrop    { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes ringPulse  { 0% { box-shadow: 0 0 0 0 rgba(122,15,31,.45); } 70% { box-shadow: 0 0 0 12px rgba(122,15,31,0); } 100% { box-shadow: 0 0 0 0 rgba(122,15,31,0); } }
+@keyframes floatY     { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-22px) rotate(8deg); } }
+@keyframes menuItemIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes spin       { to { transform: rotate(360deg); } }
+
+/* ---------- Class lama (dipindah dari layout) ---------- */
+.animate-fade-in-up { animation: fadeInUp .8s ease-out backwards; } /* backwards: hover kartu tetap bisa naik */
+.game-card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+.game-card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+}
+
+/* ---------- Tombol utama (btn-maroon + tombol submit form) ---------- */
+.btn-maroon,
+.tt-site main form button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.btn-maroon { background-color: #7A0F1F; color: #fff; }
+.btn-maroon:hover { background-color: #5a0b16; }
+.btn-maroon:hover,
+.tt-site main form button[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(122,15,31,.4);
+}
+.btn-maroon:active,
+.tt-site main form button[type="submit"]:active:not(:disabled) { transform: translateY(-1px) scale(.98); }
+
+/* kilatan cahaya yang lewat saat di-hover */
+.btn-maroon::after,
+.tt-site main form button[type="submit"]::after {
+    content: '';
+    position: absolute; top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+    pointer-events: none;
+}
+.btn-maroon:hover::after,
+.tt-site main form button[type="submit"]:hover::after { left: 125%; }
+
+/* denyut halus pada tombol "Reservasi Sekarang" di navbar */
+.btn-pulse { animation: ringPulse 2.4s ease-out infinite; }
+.btn-pulse:hover { animation: none; }
+
+/* tombol saat form dikirim */
+.tt-site main form button[type="submit"]:disabled { opacity: .85; cursor: wait; }
+.tt-spinner {
+    display: inline-block; width: 1em; height: 1em; margin-right: .5rem; vertical-align: -.15em;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+/* ---------- Navbar ---------- */
+#navbar { animation: navDrop .6s cubic-bezier(.22,.7,.2,1); transition: padding .3s ease, box-shadow .3s ease; }
+#navbar img { transition: height .3s ease; }
+#navbar.is-scrolled { padding-top: .4rem; padding-bottom: .4rem; box-shadow: 0 8px 24px -12px rgba(44,30,22,.3); }
+#navbar.is-scrolled img { height: 3rem; }
+
+/* garis bawah yang melebar dari tengah */
+.nav-link { position: relative; transition: color .25s ease; }
+.nav-link::after {
+    content: ''; position: absolute; left: 50%; bottom: -6px;
+    width: 0; height: 2px; background: #7A0F1F; border-radius: 2px;
+    transition: width .3s ease, left .3s ease;
+}
+.nav-link:hover::after, .nav-link.is-active::after { width: 100%; left: 0; }
+.nav-link.is-active { color: #7A0F1F; }
+
+/* progress bar scroll di paling atas */
+#scroll-progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 60;
+    transform-origin: left; transform: scaleX(0); pointer-events: none;
+    background: linear-gradient(90deg, #7A0F1F, #D4AF37);
+}
+
+/* ---------- Menu mobile (slide halus) ---------- */
+#mobile-menu {
+    max-height: 0; opacity: 0; overflow: hidden;
+    padding-top: 0; padding-bottom: 0; border-top-width: 0;
+    transition: max-height .4s ease, opacity .3s ease, padding .3s ease;
+}
+#mobile-menu.is-open { max-height: 420px; opacity: 1; padding-top: .5rem; padding-bottom: 1rem; border-top-width: 1px; }
+#mobile-menu.is-open > a { animation: menuItemIn .35s ease backwards; }
+#mobile-menu.is-open > a:nth-child(1) { animation-delay: .05s; }
+#mobile-menu.is-open > a:nth-child(2) { animation-delay: .10s; }
+#mobile-menu.is-open > a:nth-child(3) { animation-delay: .15s; }
+#mobile-menu.is-open > a:nth-child(4) { animation-delay: .20s; }
+
+#mobile-menu-btn svg { transition: transform .3s ease; }
+#mobile-menu-btn .icon-close { display: none; }
+#mobile-menu-btn.is-open .icon-close { display: inline; }
+#mobile-menu-btn.is-open .icon-menu  { display: none; }
+#mobile-menu-btn.is-open svg { transform: rotate(90deg); }
+
+/* ---------- Muncul saat di-scroll (diatur oleh animations.js) ----------
+   Elemen disembunyikan oleh CSS sejak awal supaya tidak "berkedip".
+   Kalau JS gagal dimuat dalam 3 detik, class .reveal-fallback membuat semuanya tampil. */
+.js:not(.reveal-fallback) .tt-site main :is(h1, h2, p, [class*="rounded-2xl"], a[class*="rounded-full"]):not(.reveal-in):not(.reveal-skip) {
+    opacity: 0;
+    animation: none;
+}
+.js .tt-site main .reveal-in { opacity: 1; animation: revealUp .75s cubic-bezier(.22,.7,.2,1) backwards; }
+
+/* ---------- Kartu game: foto zoom saat hover ---------- */
+.tt-site main :is(.game-card-hover, a.block.bg-white) :has(> img) { overflow: hidden; }
+.tt-site main :is(.game-card-hover, a.block.bg-white) img { transition: transform .6s ease; }
+.tt-site main :is(.game-card-hover, a.block.bg-white):hover img { transform: scale(1.08); }
+
+/* ---------- Input form ---------- */
+.tt-site main :is(input, select, textarea) { transition: border-color .25s ease, box-shadow .25s ease; }
+.tt-site main :is(input, select, textarea):focus {
+    border-color: #7A0F1F;
+    box-shadow: 0 0 0 4px rgba(122,15,31,.12);
+}
+
+/* ---------- Hiasan melayang di hero beranda ---------- */
+.hero-deco { position: relative; overflow: hidden; }
+.hero-deco > div { position: relative; z-index: 1; }
+.deco-float {
+    position: absolute; z-index: 0; font-size: 2.6rem; opacity: .18;
+    pointer-events: none; user-select: none;
+    animation: floatY 7s ease-in-out infinite;
+}
+
+/* ---------- Hormati pengaturan "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #navbar, .btn-pulse, .deco-float, #mobile-menu.is-open > a,
+    .animate-fade-in-up, .js .tt-site main .reveal-in { animation: none !important; }
+    .js .tt-site main :is(h1, h2, p, [class*="rounded-2xl"], a[class*="rounded-full"]) { opacity: 1 !important; }
+    .tt-site * { transition-duration: .01ms !important; }
+}
