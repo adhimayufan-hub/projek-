@@ -93,7 +93,7 @@
             
             <div class="text-center mt-6">
                 <p class="text-sm text-gray-600 mb-4">Jl. Pattimura No.143, Setono Pande, Kec. Kota, Kota Kediri, Jawa Timur 64129</p>
-                <a href="https://maps.app.goo.gl/..." target="_blank" class="inline-block bg-[#7A0F1F] text-white px-6 py-2 rounded-full font-semibold text-sm hover:bg-[#5a0b16]">{{ __('messages.open_maps') }}</a>
+                <a href="https://maps.app.goo.gl/TY9a5TJyhXoR5NCc9" target="_blank" class="inline-block bg-[#7A0F1F] text-white px-6 py-2 rounded-full font-semibold text-sm hover:bg-[#5a0b16]">{{ __('messages.open_maps') }}</a>
             </div>
         </div>
     </section>
