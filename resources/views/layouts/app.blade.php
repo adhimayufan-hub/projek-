@@ -6,59 +6,21 @@
     <title>Table Tales Kediri - Board Game & Mahjong Cafe</title>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        // Penanda untuk animasi scroll: kalau JS gagal dimuat dalam 3 detik, semua konten tetap ditampilkan
+        document.documentElement.classList.add('js');
+        window.__ttReveal = setTimeout(function () { document.documentElement.classList.add('reveal-fallback'); }, 3000);
+    </script>
     <style>
-            <style>
-        /* ... (kode style sebelumnya biarkan saja) ... */
-
-        /* 1. Animasi Fade In Up (Muncul dari bawah) */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        /* 2. Animasi Hover untuk Kartu Game */
-        .game-card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .game-card-hover:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        /* 3. Efek Tombol (Sudah ada sebelumnya, kita perhalus) */
-        .btn-maroon { 
-            background-color: #7A0F1F; 
-            color: white; 
-            transition: all 0.3s ease; 
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-maroon:hover { 
-            background-color: #5a0b16; 
-            transform: translateY(-3px); 
-            box-shadow: 0 10px 15px -3px rgba(122, 15, 31, 0.4);
-        }
-
+        /* Animasi & efek tombol ada di resources/css/app.css */
         body { font-family: 'Poppins', sans-serif; background-color: #FDF8F0; color: #2C1E16; }
         h1, h2, h3, h4 { font-family: 'Merriweather', serif; color: #7A0F1F; }
-        .btn-maroon { background-color: #7A0F1F; color: white; transition: all 0.3s; }
-        .btn-maroon:hover { background-color: #5a0b16; transform: translateY(-2px); }
     </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen">
+<body class="antialiased flex flex-col min-h-screen tt-site">
 
     <!-- ================= NAVBAR ================= -->
-    <nav class="bg-white shadow-sm sticky top-0 z-50 py-3">
+    <nav id="navbar" class="bg-white shadow-sm sticky top-0 z-50 py-3">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
             
             <!-- Logo -->
@@ -68,10 +30,10 @@
             
             <!-- Menu Desktop (Tengah) -->
             <div class="hidden md:flex gap-8 font-medium text-sm text-[#2C1E16]">
-                <a href="/" class="hover:text-[#7A0F1F]">{{ __('messages.home') }}</a>
-                <a href="/katalog" class="hover:text-[#7A0F1F]">{{ __('messages.catalog') }}</a>
-                <a href="/reservasi" class="hover:text-[#7A0F1F]">{{ __('messages.reservation') }}</a>
-                <a href="/cek-status" class="hover:text-[#7A0F1F]">{{ __('messages.check_status') }}</a>
+                <a href="/" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.home') }}</a>
+                <a href="/katalog" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.catalog') }}</a>
+                <a href="/reservasi" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.reservation') }}</a>
+                <a href="/cek-status" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.check_status') }}</a>
             </div>
 
             <!-- Bagian Kanan: Bahasa & Tombol (Desktop) -->
@@ -84,21 +46,22 @@
                 </div>
                 
                 <!-- HANYA SATU TOMBOL RESERVASI -->
-                <a href="/reservasi" class="btn-maroon px-6 py-2 rounded-full font-semibold text-sm">
+                <a href="/reservasi" class="btn-maroon btn-pulse px-6 py-2 rounded-full font-semibold text-sm">
                     {{ __('messages.book_now') }}
                 </a>
             </div>
 
             <!-- Tombol Hamburger (Hanya Muncul di Mobile) -->
-            <button id="mobile-menu-btn" class="md:hidden text-[#7A0F1F] focus:outline-none">
+            <button id="mobile-menu-btn" class="md:hidden text-[#7A0F1F] focus:outline-none" aria-label="Menu" aria-expanded="false">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path class="icon-menu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path class="icon-close" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"></path>
                 </svg>
             </button>
         </div>
 
         <!-- Menu Dropdown Mobile (Tersembunyi secara default) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1">
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1">
             <a href="/" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.home') }}</a>
             <a href="/katalog" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.catalog') }}</a>
             <a href="/reservasi" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.reservation') }}</a>
@@ -168,14 +131,16 @@
         </div>
     </footer>
 
-    <!-- Script untuk Toggle Menu Mobile -->
+    <!-- Script untuk Toggle Menu Mobile (slide halus lewat class is-open) -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
 
             btn.addEventListener('click', function() {
-                menu.classList.toggle('hidden');
+                const open = menu.classList.toggle('is-open');
+                btn.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', open);
             });
         });
     </script>
