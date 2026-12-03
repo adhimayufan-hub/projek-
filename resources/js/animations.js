@@ -8,12 +8,12 @@ export function initAnimations() {
     if (!document.body.classList.contains('tt-site')) return;
 
     clearTimeout(window.__ttReveal); // JS berhasil dimuat, batalkan fallback
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const main = document.querySelector('main');
 
     initNavbar();
     if (main) {
-        initReveal(main, reduceMotion);
+        window.ttReveal = revealWithin;
+        revealWithin(main);
         initFormLoading(main);
         if (!reduceMotion && location.pathname === '/') initHeroDecor(main);
     }
@@ -45,8 +45,26 @@ function initNavbar() {
 }
 
 /* Elemen muncul satu per satu (stagger) saat masuk layar */
-function initReveal(main, reduceMotion) {
-    const all = [...main.querySelectorAll(REVEAL)];
+let observer = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function getObserver() {
+    if (observer) return observer;
+    observer = new IntersectionObserver((entries) => {
+        let i = 0;
+        entries.filter((e) => e.isIntersecting).forEach((e) => {
+            e.target.style.animationDelay = Math.min(i * 90, 540) + 'ms';
+            e.target.classList.add('reveal-in');
+            observer.unobserve(e.target);
+            i++;
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    return observer;
+}
+
+// Dipakai juga oleh pencarian live (window.ttReveal) untuk kartu hasil fetch
+export function revealWithin(root) {
+    const all = [...root.querySelectorAll(REVEAL)];
     // elemen di dalam elemen lain yang sudah dianimasikan tidak perlu dianimasikan lagi
     const targets = all.filter((el) => !el.parentElement.closest(REVEAL));
     all.filter((el) => !targets.includes(el)).forEach((el) => el.classList.add('reveal-skip'));
@@ -55,18 +73,7 @@ function initReveal(main, reduceMotion) {
         targets.forEach((el) => el.classList.add('reveal-skip'));
         return;
     }
-
-    const io = new IntersectionObserver((entries) => {
-        let i = 0;
-        entries.filter((e) => e.isIntersecting).forEach((e) => {
-            e.target.style.animationDelay = Math.min(i * 90, 540) + 'ms';
-            e.target.classList.add('reveal-in');
-            io.unobserve(e.target);
-            i++;
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    targets.forEach((el) => io.observe(el));
+    targets.forEach((el) => getObserver().observe(el));
 }
 
 /* Tombol submit: spinner + cegah klik ganda */
