@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Models\KategoriGame;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File; // Tambahkan ini untuk hapus file
+use Illuminate\Validation\Rule;
 
 class GameController extends Controller
 {
@@ -31,6 +32,9 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
+            'age' => ['nullable', Rule::in(Game::AGES)],
+            'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
+            'type' => ['nullable', Rule::in(Game::TYPES)],
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048', // Validasi Gambar
         ]);
@@ -63,6 +67,9 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
+            'age' => ['nullable', Rule::in(Game::AGES)],
+            'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
+            'type' => ['nullable', Rule::in(Game::TYPES)],
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
