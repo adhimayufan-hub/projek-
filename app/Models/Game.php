@@ -9,6 +9,11 @@ class Game extends Model
 {
     use HasFactory;
 
+    // Pilihan untuk form admin (sesuai data yang sudah ada di katalog)
+    public const AGES = ['4+', '5+', '6+', '7+', '8+', '9+', '10+', '11+', '12+', '13+', '14+', '-'];
+    public const DIFFICULTIES = ['Easy', 'Medium', 'Hard', 'Veteran', '-'];
+    public const TYPES = ['Abstract', "Children's", 'Family', 'Party', 'Strategy', 'Thematic', 'Wargames'];
+
     protected $fillable = [
         'nama',
         'age',         // <-- Tambahan
