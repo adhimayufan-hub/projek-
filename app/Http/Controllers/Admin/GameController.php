@@ -11,11 +11,27 @@ use Illuminate\Validation\Rule;
 
 class GameController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Ubah with('kategori') karena relasinya bernama kategori
-        $games = Game::with('kategori')->latest()->paginate(10);
-        return view('admin.games.index', compact('games'));
+        $search = trim((string) $request->query('search', ''));
+
+        $games = Game::with('kategori')
+            ->when($search !== '', function ($query) use ($search) {
+                $like = addcslashes($search, '%_\\'); // escape karakter wildcard LIKE
+                // nama yang diawali kata kunci tampil paling atas, lalu yang mengandung kata kunci
+                $query->where('nama', 'like', "%{$like}%")
+                      ->orderByRaw('CASE WHEN nama LIKE ? THEN 0 ELSE 1 END', ["{$like}%"])
+                      ->orderBy('nama');
+            }, fn ($query) => $query->latest())
+            ->paginate(10)
+            ->withQueryString();
+
+        // Permintaan dari pencarian live (fetch) hanya butuh tabelnya saja
+        if ($request->ajax()) {
+            return view('admin.games._table', compact('games', 'search'));
+        }
+
+        return view('admin.games.index', compact('games', 'search'));
     }
 
     public function create()
