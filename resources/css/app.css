@@ -2,8 +2,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- fitur-reservasi
-=======
+
+
 
 /* =====================================================================
    TABLE TALES - ANIMASI
@@ -150,4 +150,4 @@
     .js .tt-site main :is(h1, h2, p, [class*="rounded-2xl"], a[class*="rounded-full"]) { opacity: 1 !important; }
     .tt-site * { transition-duration: .01ms !important; }
 }
- main
+ 
