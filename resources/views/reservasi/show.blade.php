@@ -79,14 +79,14 @@
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="Diterima">
                     <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition">
-                        ✅ Terima Reservasi
+                        Terima Reservasi
                     </button>
                 </form>
                 <form action="{{ route('admin.reservasi.updateStatus', $reservasi->id) }}" method="POST">
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="Ditolak">
                     <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition">
-                        ❌ Tolak Reservasi
+                        Tolak Reservasi
                     </button>
                 </form>
             @else
