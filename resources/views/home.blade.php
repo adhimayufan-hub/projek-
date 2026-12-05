@@ -5,7 +5,7 @@
     <section class="py-20 bg-gradient-to-br from-[#F7F0DC] to-[#f0e6ce]">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div>
-                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6 text-[#7A0F1F]">
+                <h1 class="text-4xl md:text-5xl font-bold leading-[1.3] mb-6 text-[#7A0F1F]">
                     {{ __('messages.hero_title') }}
                 </h1>
                 <p class="text-[#8B6E5A] mb-8 max-w-lg">
@@ -31,7 +31,7 @@
         <h2 class="text-3xl font-bold mb-4 text-[#7A0F1F]">{{ __('messages.popular_games') }}</h2>
         <p class="text-[#8B6E5A] mb-10">Beberapa game favorit yang paling sering dimainkan di Table Tales.</p>
         
-        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center animate-fade-in-up">
+        <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start animate-fade-in-up">
             <!-- Card 1 -->
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
                     <img src="{{ asset('images/catan.jpg') }}" alt="Catan" class="w-full h-full object-cover">
