@@ -86,18 +86,18 @@
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-[#2C1E16] text-gray-300 py-12 mt-auto">
+        <footer class="bg-[#2C1E16] text-gray-300 py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8">
-            
+
             <!-- Kolom 1: Brand -->
             <div class="md:col-span-1">
                 <img src="{{ asset('images/Cream Logo.png') }}" alt="Table Tales Logo" class="h-16 w-auto mb-4">
-                <p class="text-sm text-gray-400">Board Game and Mahjong Cafe Kediri. Tempat nongkrong asik dengan koleksi game lengkap.</p>
+                <p class="text-sm text-gray-400">{{ __('messages.footer_desc') }}</p>
             </div>
 
-            <!-- Kolom 2: Navigasi Cepat (BARU) -->
+            <!-- Kolom 2: Navigasi Cepat -->
             <div>
-                <h4 class="text-white font-bold mb-4">Navigasi Cepat</h4>
+                <h4 class="text-white font-bold mb-4">{{ __('messages.footer_quick_nav') }}</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
                     <li><a href="/" class="hover:text-[#D4AF37]">{{ __('messages.home') }}</a></li>
                     <li><a href="/katalog" class="hover:text-[#D4AF37]">{{ __('messages.catalog') }}</a></li>
@@ -108,9 +108,9 @@
 
             <!-- Kolom 3: Kontak & Lokasi -->
             <div>
-                <h4 class="text-white font-bold mb-4">Kontak & Lokasi</h4>
+                <h4 class="text-white font-bold mb-4">{{ __('messages.footer_contact') }}</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
-                    <li>📍 Kediri, Jawa Timur</li>
+                    <li>📍 {{ __('messages.footer_city') }}</li>
                     <li>📞 +62 812-3456-7890</li>
                     <li>✉️ hello@tabletales.kdr</li>
                 </ul>
@@ -118,19 +118,19 @@
 
             <!-- Kolom 4: Jam Operasional -->
             <div>
-                <h4 class="text-white font-bold mb-4">Jam Operasional</h4>
+                <h4 class="text-white font-bold mb-4">{{ __('messages.footer_hours') }}</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
-                    <li>Senin - Kamis: 10.00 - 22.00 WIB</li>
-                    <li>Jumat - Minggu: 10.00 - 00.00 WIB</li>
+                    <li>{{ __('messages.footer_hours_weekday') }}</li>
+                    <li>{{ __('messages.footer_hours_weekend') }}</li>
                 </ul>
             </div>
         </div>
-        
+
         <div class="text-center text-xs mt-12 pt-8 border-t border-gray-700 text-gray-500">
-            &copy; 2026 Table Tales. All rights reserved.
+            &copy; 2026 Table Tales. {{ __('messages.footer_rights') }}
         </div>
     </footer>
-
+    
     <!-- Script untuk Toggle Menu Mobile (slide halus lewat class is-open) -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {

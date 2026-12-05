@@ -109,4 +109,13 @@ return [
     'search_clear' => 'Clear search',
     'search_error' => 'Failed to load search results. Please try again.',
 
+    'footer_desc' => 'Board Game and Mahjong Cafe in Kediri. A fun hangout spot with a complete game collection.',
+    'footer_quick_nav' => 'Quick Links',
+    'footer_contact' => 'Contact & Location',
+    'footer_city' => 'Kediri, East Java',
+    'footer_hours' => 'Opening Hours',
+    'footer_hours_weekday' => 'Monday - Thursday: 10:00 - 22:00 WIB',
+    'footer_hours_weekend' => 'Friday - Sunday: 10:00 - 00:00 WIB',
+    'footer_rights' => 'All rights reserved.',
+
 ];
