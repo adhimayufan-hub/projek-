@@ -114,4 +114,24 @@ return [
     'loyalty_social_text' => 'Instagram &amp; TikTok',
     'loyalty_terms' => '*Syarat &amp; ketentuan lengkap akan segera diumumkan oleh pihak Table Tales.',
 
+    'filter_players' => 'Pemain',
+    'filter_duration' => 'Durasi',
+    'filter_age' => 'Usia',
+    'filter_level' => 'Tingkat Kesulitan',
+    'filter_type' => 'Tipe Game',
+    'filter_category' => 'Kategori',
+    'filter_all' => 'Semua',
+    'filter_reset' => 'Reset filter',
+    'dur_short' => 'Hingga 30 menit',
+    'dur_medium' => '31-60 menit',
+    'dur_long' => 'Lebih dari 60 menit',
+    'search_count' => 'Ditemukan :count game untuk ":term"',
+    'filter_count' => ':count game ditemukan',
+    'no_games_hint' => 'Coba ubah atau reset filter.',
+
+    'diff_easy' => 'Mudah',
+    'diff_medium' => 'Sedang',
+    'diff_hard' => 'Sulit',
+    'diff_veteran' => 'Veteran',
+
 ];

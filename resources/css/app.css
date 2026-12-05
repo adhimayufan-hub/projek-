@@ -150,4 +150,12 @@
     .js .tt-site main :is(h1, h2, p, [class*="rounded-2xl"], a[class*="rounded-full"]) { opacity: 1 !important; }
     .tt-site * { transition-duration: .01ms !important; }
 }
+
+    .tt-site { overflow-x: clip; }
  
+/* Jarak antara teks "Menampilkan ... hasil" dan tombol halaman pada pagination Laravel */
+@layer components {
+    .tt-site nav[role="navigation"] > div.hidden.sm\:flex-1.sm\:flex.sm\:items-center.sm\:justify-between {
+        gap: 1.5rem;
+    }
+}
