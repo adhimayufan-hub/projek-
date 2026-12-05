@@ -71,5 +71,12 @@ return [
     'status_msg_rejected' => 'Mohon maaf, reservasi Anda ditolak. Silakan hubungi admin.',
     'booking_not_found' => 'Kode booking :code tidak ditemukan. Pastikan kode sudah benar.',
 
+ fitur-reservasi
+=======
+    'search_count' => ':count games found for ":term"',
+    'search_clear' => 'Clear search',
+    'search_error' => 'Failed to load search results. Please try again.',
+
+main
 
 ];

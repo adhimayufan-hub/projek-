@@ -40,7 +40,11 @@
                 
                 <!-- Tombol Hubungi via WA -->
                 <a href="https://wa.me/{{ preg_replace('/^0/', '62', $reservasi->no_wa) }}?text=Halo%20{{ $reservasi->nama }},%20konfirmasi%20reservasi%20Anda%20di%20Table%20Tales%20dengan%20kode%20{{ $reservasi->kode_booking }}" target="_blank" class="mt-4 inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+fitur-reservasi
                     💬 Hubungi via WhatsApp
+=======
+                    Hubungi via WhatsApp
+ main
                 </a>
             </div>
 
@@ -79,14 +83,22 @@
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="Diterima">
                     <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+ fitur-reservasi
                         ✅ Terima Reservasi
+=======
+                        Terima Reservasi
+ main
                     </button>
                 </form>
                 <form action="{{ route('admin.reservasi.updateStatus', $reservasi->id) }}" method="POST">
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="Ditolak">
                     <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+ fitur-reservasi
                         ❌ Tolak Reservasi
+=======
+                        Tolak Reservasi
+ main
                     </button>
                 </form>
             @else

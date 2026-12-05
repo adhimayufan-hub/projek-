@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Models\KategoriGame;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File; // Tambahkan ini untuk hapus file
+ fitur-reservasi
 
 class GameController extends Controller
 {
@@ -15,6 +16,33 @@ class GameController extends Controller
         // Ubah with('kategori') karena relasinya bernama kategori
         $games = Game::with('kategori')->latest()->paginate(10);
         return view('admin.games.index', compact('games'));
+=======
+use Illuminate\Validation\Rule;
+
+class GameController extends Controller
+{
+    public function index(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $games = Game::with('kategori')
+            ->when($search !== '', function ($query) use ($search) {
+                $like = addcslashes($search, '%_\\'); // escape karakter wildcard LIKE
+                // nama yang diawali kata kunci tampil paling atas, lalu yang mengandung kata kunci
+                $query->where('nama', 'like', "%{$like}%")
+                      ->orderByRaw('CASE WHEN nama LIKE ? THEN 0 ELSE 1 END', ["{$like}%"])
+                      ->orderBy('nama');
+            }, fn ($query) => $query->latest())
+            ->paginate(10)
+            ->withQueryString();
+
+        // Permintaan dari pencarian live (fetch) hanya butuh tabelnya saja
+        if ($request->ajax()) {
+            return view('admin.games._table', compact('games', 'search'));
+        }
+
+        return view('admin.games.index', compact('games', 'search'));
+ main
     }
 
     public function create()
@@ -31,6 +59,12 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
+ fitur-reservasi
+=======
+            'age' => ['nullable', Rule::in(Game::AGES)],
+            'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
+            'type' => ['nullable', Rule::in(Game::TYPES)],
+ main
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048', // Validasi Gambar
         ]);
@@ -63,6 +97,12 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
+ fitur-reservasi
+=======
+            'age' => ['nullable', Rule::in(Game::AGES)],
+            'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
+            'type' => ['nullable', Rule::in(Game::TYPES)],
+ main
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);

@@ -46,6 +46,41 @@
                 <input type="number" name="durasi_menit" value="{{ $game->durasi_menit }}" class="w-full border rounded-lg p-3" required>
             </div>
         </div>
+ fitur-reservasi
+=======
+        <div class="grid grid-cols-3 gap-4 mb-4">
+            <div>
+                <label class="block font-medium mb-2">Umur</label>
+                <select name="age" class="w-full border rounded-lg p-3">
+                    <option value="">-- Pilih --</option>
+                    @foreach(\App\Models\Game::AGES as $a)
+                        <option value="{{ $a }}" @selected(old('age', $game->age) === $a)>{{ $a === '-' ? '- (Tidak ada)' : $a }}</option>
+                    @endforeach
+                </select>
+                @error('age') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+            <div>
+                <label class="block font-medium mb-2">Tingkat Kesulitan</label>
+                <select name="difficulty" class="w-full border rounded-lg p-3">
+                    <option value="">-- Pilih --</option>
+                    @foreach(\App\Models\Game::DIFFICULTIES as $d)
+                        <option value="{{ $d }}" @selected(old('difficulty', $game->difficulty) === $d)>{{ $d === '-' ? '- (Tidak ada)' : $d }}</option>
+                    @endforeach
+                </select>
+                @error('difficulty') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+            <div>
+                <label class="block font-medium mb-2">Tipe Game</label>
+                <select name="type" class="w-full border rounded-lg p-3">
+                    <option value="">-- Pilih --</option>
+                    @foreach(\App\Models\Game::TYPES as $t)
+                        <option value="{{ $t }}" @selected(old('type', $game->type) === $t)>{{ $t }}</option>
+                    @endforeach
+                </select>
+                @error('type') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+        </div>
+main
         <div class="mb-6">
             <label class="block font-medium mb-2">Deskripsi</label>
             <textarea name="deskripsi" rows="3" class="w-full border rounded-lg p-3">{{ $game->deskripsi }}</textarea>
