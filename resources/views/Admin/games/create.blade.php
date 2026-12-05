@@ -46,6 +46,8 @@
             </div>
         </div>
 
+ fitur-reservasi
+=======
         <!-- Input Umur, Tingkat Kesulitan & Tipe -->
         <div class="grid grid-cols-3 gap-4 mb-4">
             <div>
@@ -80,6 +82,7 @@
             </div>
         </div>
 
+main
         <!-- Input Deskripsi -->
         <div class="mb-4">
             <label class="block font-medium mb-2">Deskripsi (Opsional)</label>

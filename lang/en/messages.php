@@ -104,9 +104,12 @@ return [
     'status_msg_rejected' => 'Sorry, your reservation was declined. Please contact the admin.',
     'booking_not_found' => 'Booking code :code was not found. Please make sure the code is correct.',
 
+ fitur-reservasi
+=======
     'search_count' => ':count games found for ":term"',
     'search_clear' => 'Clear search',
     'search_error' => 'Failed to load search results. Please try again.',
 
 
+ main
 ];

@@ -4,6 +4,18 @@ use App\Models\Game;
 use Illuminate\Http\Request;
 
 class KatalogController extends Controller {
+fitur-reservasi
+    public function index(Request $request) {
+        $query = Game::query();
+        if ($request->has('search')) {
+            $query->where('nama', 'like', '%' . $request->search . '%');
+        }
+        if ($request->has('kategori') && $request->kategori != '') {
+            $query->where('kategori', $request->kategori);
+        }
+        $games = $query->paginate(12);
+        return view('katalog.index', compact('games'));
+=======
     public function index(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
@@ -28,6 +40,7 @@ class KatalogController extends Controller {
         }
 
         return view('katalog.index', compact('games', 'search'));
+main
     }
 
         public function show($id)

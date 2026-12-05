@@ -46,6 +46,8 @@
                 <input type="number" name="durasi_menit" value="{{ $game->durasi_menit }}" class="w-full border rounded-lg p-3" required>
             </div>
         </div>
+ fitur-reservasi
+=======
         <div class="grid grid-cols-3 gap-4 mb-4">
             <div>
                 <label class="block font-medium mb-2">Umur</label>
@@ -78,6 +80,7 @@
                 @error('type') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
         </div>
+main
         <div class="mb-6">
             <label class="block font-medium mb-2">Deskripsi</label>
             <textarea name="deskripsi" rows="3" class="w-full border rounded-lg p-3">{{ $game->deskripsi }}</textarea>

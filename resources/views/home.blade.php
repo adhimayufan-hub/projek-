@@ -18,7 +18,7 @@
             </div>
             <div class="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                 
-                <img src="gambar" alt="Board Game Cafe" class="w-full h-full object-cover">
+                <img src="{{ asset('images/board-game-cafe.jpg') }}" alt="Board Game Cafe" class="w-full h-full object-cover">
                 <div class="absolute bottom-4 left-4 bg-[#7A0F1F]/90 text-white px-4 py-2 rounded-full text-xs font-bold">
                     Board Game & Mahjong Cafe
                 </div>
@@ -34,7 +34,7 @@
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center animate-fade-in-up">
             <!-- Card 1 -->
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
-                    <img src="gambar" class="w-full h-full object-cover">
+                    <img src="{{ asset('images/catan.jpg') }}" alt="Catan" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Strategy</span>
                 </div>
                 <div class="p-5 text-left">
@@ -44,7 +44,7 @@
             </div>
             <!-- Card 2 -->
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
-                    <img src="gambar" class="w-full h-full object-cover">
+                    <img src="{{ asset('images/exploding-kittens.jpg') }}" alt="Exploding Kittens" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Party</span>
                 </div>
                 <div class="p-5 text-left">
@@ -54,7 +54,7 @@
             </div>
             <!-- Card 3 -->
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
-                    <img src="gambar" class="w-full h-full object-cover">
+                    <img src="{{ asset('images/mahjong-classic.jpg') }}" alt="Mahjong Classic" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Mahjong</span>
                 </div>
                 <div class="p-5 text-left">
