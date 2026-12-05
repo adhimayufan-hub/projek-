@@ -7,16 +7,6 @@ use App\Models\Game;
 use App\Models\KategoriGame;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File; // Tambahkan ini untuk hapus file
- fitur-reservasi
-
-class GameController extends Controller
-{
-    public function index()
-    {
-        // Ubah with('kategori') karena relasinya bernama kategori
-        $games = Game::with('kategori')->latest()->paginate(10);
-        return view('admin.games.index', compact('games'));
-=======
 use Illuminate\Validation\Rule;
 
 class GameController extends Controller
@@ -42,7 +32,6 @@ class GameController extends Controller
         }
 
         return view('admin.games.index', compact('games', 'search'));
- main
     }
 
     public function create()
@@ -59,12 +48,9 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
- fitur-reservasi
-=======
             'age' => ['nullable', Rule::in(Game::AGES)],
             'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
             'type' => ['nullable', Rule::in(Game::TYPES)],
- main
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048', // Validasi Gambar
         ]);
@@ -97,12 +83,9 @@ class GameController extends Controller
             'min_pemain' => 'required|integer',
             'max_pemain' => 'required|integer',
             'durasi_menit' => 'required|integer',
- fitur-reservasi
-=======
             'age' => ['nullable', Rule::in(Game::AGES)],
             'difficulty' => ['nullable', Rule::in(Game::DIFFICULTIES)],
             'type' => ['nullable', Rule::in(Game::TYPES)],
- main
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
