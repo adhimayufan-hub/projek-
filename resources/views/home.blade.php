@@ -40,6 +40,9 @@
                 <div class="p-5 text-left">
                     <h3 class="text-xl font-bold text-[#7A0F1F]">Catan</h3>
                     <p class="text-sm text-[#8B6E5A] mt-1">👥 3-4 Pemain | ⏱ 60 Min</p>
+                    <p class="text-sm text-[#8B6E5A] mt-3 leading-relaxed">
+                        Bangun jalan dan permukiman, tukar sumber daya, lalu bersaing menguasai pulau. Cocok bagi Anda yang menyukai permainan strategi bersama teman atau keluarga.
+                    </p>
                 </div>
             </div>
             <!-- Card 2 -->
@@ -50,6 +53,9 @@
                 <div class="p-5 text-left">
                     <h3 class="text-xl font-bold text-[#7A0F1F]">Exploding Kittens</h3>
                     <p class="text-sm text-[#8B6E5A] mt-1">👥 2-5 Pemain | ⏱ 15 Min</p>
+                    <p class="text-sm text-[#8B6E5A] mt-3 leading-relaxed">
+                        Permainan kartu yang cepat dan menghibur. Hindari kartu kucing meledak dan jatuhkan lawan Anda. Mudah dipelajari, cocok untuk pemain baru.
+                    </p>
                 </div>
             </div>
             <!-- Card 3 -->
@@ -60,6 +66,9 @@
                 <div class="p-5 text-left">
                     <h3 class="text-xl font-bold text-[#7A0F1F]">Mahjong Classic</h3>
                     <p class="text-sm text-[#8B6E5A] mt-1">👥 4 Pemain | ⏱ Bebas</p>
+                    <p class="text-sm text-[#8B6E5A] mt-3 leading-relaxed">
+                        Permainan ubin tradisional untuk empat pemain. Memadukan strategi dan keberuntungan, nyaman dinikmati bersama teman atau keluarga.
+                    </p>
                 </div>
             </div>
         </div>
