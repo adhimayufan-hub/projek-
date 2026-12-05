@@ -147,4 +147,24 @@ return [
     'loyalty_social_text' => 'Instagram &amp; TikTok',
     'loyalty_terms' => '*Full terms &amp; conditions will be announced soon by Table Tales.',
 
+    'filter_players' => 'Players',
+    'filter_duration' => 'Duration',
+    'filter_age' => 'Age',
+    'filter_level' => 'Level',
+    'filter_type' => 'Game Type',
+    'filter_category' => 'Category',
+    'filter_all' => 'All',
+    'filter_reset' => 'Reset filters',
+    'dur_short' => 'Up to 30 min',
+    'dur_medium' => '31-60 min',
+    'dur_long' => 'Over 60 min',
+    'search_count' => ':count games found for ":term"',
+    'filter_count' => ':count games found',
+    'no_games_hint' => 'Try changing or resetting the filters.',
+
+    'diff_easy' => 'Easy',
+    'diff_medium' => 'Medium',
+    'diff_hard' => 'Hard',
+    'diff_veteran' => 'Veteran',
+
 ];
