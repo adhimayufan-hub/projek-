@@ -76,6 +76,13 @@ return [
     'search_clear' => 'Clear search',
     'search_error' => 'Failed to load search results. Please try again.',
 
-
+    'footer_desc' => 'Board Game and Mahjong Cafe Kediri. Tempat nongkrong asik dengan koleksi game lengkap.',
+    'footer_quick_nav' => 'Navigasi Cepat',
+    'footer_contact' => 'Kontak & Lokasi',
+    'footer_city' => 'Kediri, Jawa Timur',
+    'footer_hours' => 'Jam Operasional',
+    'footer_hours_weekday' => 'Senin - Kamis: 10.00 - 22.00 WIB',
+    'footer_hours_weekend' => 'Jumat - Minggu: 10.00 - 00.00 WIB',
+    'footer_rights' => 'Hak cipta dilindungi.',
 
 ];
