@@ -69,7 +69,7 @@
         </div>
     </section>
 
-       
+       @include('partials.loyalty-info')
 
     <!-- ================= MINI MAP LOKASI ================= -->
     <section class="py-16 bg-white">
