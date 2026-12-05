@@ -7,12 +7,12 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
     @forelse($games as $game)
         <!-- Membungkus seluruh kartu dengan tag <a> -->
-        <a href="{{ route('katalog.show', $game->id) }}" class="block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover animate-fade-in-up">
+        <a href="{{ route('katalog.show', $game->id) }}" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover animate-fade-in-up">
 
             <!-- Bagian Gambar -->
-            <div class="h-48 bg-gray-200 relative overflow-hidden">
+            <div class="aspect-[4/3] bg-[#F7F0DC] relative overflow-hidden flex items-center justify-center">
                 @if($game->foto)
-                    <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="w-full h-full object-contain p-2 mix-blend-multiply group-hover:scale-105 transition duration-300">
                 @else
                     <div class="w-full h-full flex items-center justify-center text-gray-400 bg-[#F5ECE1]">
                         <span class="text-sm font-medium">{{ __('messages.no_image') }}</span>

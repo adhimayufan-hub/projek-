@@ -9,11 +9,11 @@
 
     <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col md:flex-row">
         <!-- Gambar Game -->
-        <div class="md:w-1/2 h-80 md:h-auto bg-gray-200">
+        <div class="md:w-1/2 h-72 md:h-auto md:min-h-[26rem] bg-[#F7F0DC] flex items-center justify-center p-6">
             @if($game->foto)
-                <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="w-full h-full object-cover">
+                <img src="{{ asset('images/games/' . $game->foto) }}" alt="{{ $game->nama }}" class="max-w-full max-h-full md:max-h-[24rem] object-contain mix-blend-multiply">
             @else
-                <div class="w-full h-full flex items-center justify-center text-gray-400 bg-[#F5ECE1]">
+                <div class="w-full py-16 flex items-center justify-center text-gray-400">
                     <span>{{ __('messages.no_image') }}</span>
                 </div>
             @endif
