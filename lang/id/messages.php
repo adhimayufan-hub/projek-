@@ -10,7 +10,7 @@ return [
 
     // Halaman Beranda
     'hero_title' => 'Main Board Game & Mahjong, Nongkrong Makin Asik di Kediri',
-    'hero_desc' => 'Temukan 100+ koleksi board game dan meja mahjong berkualitas tinggi...',
+    'hero_desc' => 'Temukan 100+ koleksi board game dan meja mahjong berkualitas tinggi. Datang bareng teman atau keluarga, pilih game favoritmu, dan amankan tempatmu lewat reservasi online. Pembayaran cukup dilakukan langsung di kafe.',
     'view_collection' => 'Lihat Koleksi',
     'popular_games' => 'Koleksi Game Populer',
     'view_all' => 'Lihat Semua Koleksi',

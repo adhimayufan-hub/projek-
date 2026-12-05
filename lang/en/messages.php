@@ -19,7 +19,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'hero_title' => 'Play Board Games & Mahjong, Hangout is More Fun in Kediri',
-    'hero_desc' => 'Discover 100+ board game collections and high-quality mahjong tables. Reserve your spot now, pay directly at the cafe!',
+    'hero_desc' => 'Discover 100+ board games and high-quality mahjong tables. Come with friends or family, pick your favorite game, and secure your spot with an online reservation. Just pay at the cafe when you arrive.',
     'view_collection' => 'View Collection',
     'popular_games' => 'Popular Game Collections',
     'view_all' => 'View All Collections',
