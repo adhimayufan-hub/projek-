@@ -114,9 +114,8 @@
             </p>
         </div>
     </div>
-<<<<<<< HEAD
+
 @include('partials.admin-transition', ['mode' => 'login'])
-=======
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -135,7 +134,5 @@
             });
         });
     </script>
-
->>>>>>> 23f9e1cf0ea2c4a303920bde5fb9472621136c91
 </body>
 </html>
