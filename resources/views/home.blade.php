@@ -17,7 +17,6 @@
                 </div>
             </div>
             <div class="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                
                 <img src="{{ asset('images/board-game-cafe.jpg') }}" alt="Board Game Cafe" class="w-full h-full object-cover">
                 <div class="absolute bottom-4 left-4 bg-[#7A0F1F]/90 text-white px-4 py-2 rounded-full text-xs font-bold">
                     Board Game & Mahjong Cafe
@@ -33,7 +32,8 @@
         
         <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start animate-fade-in-up">
             <!-- Card 1 -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">
+                <div class="h-48 bg-gray-200 relative">
                     <img src="{{ asset('images/catan.jpg') }}" alt="Catan" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Strategy</span>
                 </div>
@@ -46,7 +46,8 @@
                 </div>
             </div>
             <!-- Card 2 -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">
+                <div class="h-48 bg-gray-200 relative">
                     <img src="{{ asset('images/exploding-kittens.jpg') }}" alt="Exploding Kittens" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Party</span>
                 </div>
@@ -59,7 +60,8 @@
                 </div>
             </div>
             <!-- Card 3 -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">                <div class="h-48 bg-gray-200 relative">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover">
+                <div class="h-48 bg-gray-200 relative">
                     <img src="{{ asset('images/mahjong-classic.jpg') }}" alt="Mahjong Classic" class="w-full h-full object-cover">
                     <span class="absolute top-3 right-3 bg-[#7A0F1F] text-white px-2 py-1 rounded text-xs font-bold">Mahjong</span>
                 </div>
@@ -78,7 +80,10 @@
         </div>
     </section>
 
-       @include('partials.loyalty-info')
+    <!-- ================= LOYALTY CARD ================= -->
+    <section id="loyalty-card" class="scroll-mt-28">
+        @include('partials.loyalty-info')
+    </section>
 
     <!-- ================= MINI MAP LOKASI ================= -->
     <section class="py-16 bg-white">
@@ -89,9 +94,8 @@
             </div>
             
             <div class="rounded-2xl overflow-hidden shadow-lg border-4 border-[#F7F0DC] w-full">
-                
                 <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31622.09819017599!2d111.99356977383111!3d-7.814970033952799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78570057dca6ff%3A0xecf1572f5bc0786c!2sTable%20Tales!5e0!3m2!1sen!2sid!4v1795736470224!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31622.09819017599!2d111.99356977383111!3d-7.814970033952799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78570057dca6ff%3A0xecf1572f5bc0786c!2sTable%20Tales!5e0!3m2!1sen!2sid!4v1795736470224!5m2!1sen!2sid"
                     class="w-full h-[400px]" 
                     style="border:0;" 
                     allowfullscreen="" 
