@@ -13,6 +13,7 @@
     </script>
     <style>
         /* Animasi & efek tombol ada di resources/css/app.css */
+        html { scroll-behavior: smooth; }
         body { font-family: 'Poppins', sans-serif; background-color: #FDF8F0; color: #2C1E16; }
         h1, h2, h3, h4 { font-family: 'Merriweather', serif; color: #7A0F1F; }
 
@@ -28,6 +29,16 @@
                 height: 5rem !important;
                 min-height: 4rem !important;
             }
+        }
+
+        /* Jangan tampilkan garis bawah pada Loyalty Card kecuali saat di-hover */
+        .nav-link[href="/#loyalty-card"]::after {
+            width: 0 !important;
+            left: 50% !important;
+        }
+        .nav-link[href="/#loyalty-card"]:hover::after {
+            width: 100% !important;
+            left: 0 !important;
         }
     </style>
 </head>
@@ -46,7 +57,7 @@
             <div class="hidden md:flex gap-8 font-medium text-sm text-[#2C1E16]">
                 <a href="/" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.home') }}</a>
                 <a href="/katalog" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.catalog') }}</a>
-                <a href="/reservasi" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.reservation') }}</a>
+                <a href="/#loyalty-card" class="nav-link hover:text-[#7A0F1F]">Loyalty Card</a>
                 <a href="/cek-status" class="nav-link hover:text-[#7A0F1F]">{{ __('messages.check_status') }}</a>
             </div>
 
@@ -78,7 +89,7 @@
         <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1">
             <a href="/" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.home') }}</a>
             <a href="/katalog" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.catalog') }}</a>
-            <a href="/reservasi" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.reservation') }}</a>
+            <a href="/#loyalty-card" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">Loyalty Card</a>
             <a href="/cek-status" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#7A0F1F] hover:bg-gray-50">{{ __('messages.check_status') }}</a>
             
             <div class="pt-4 border-t border-gray-100 mt-2 flex justify-between items-center px-3">
@@ -115,7 +126,7 @@
                 <ul class="space-y-2 text-sm text-gray-400">
                     <li><a href="/" class="hover:text-[#D4AF37]">{{ __('messages.home') }}</a></li>
                     <li><a href="/katalog" class="hover:text-[#D4AF37]">{{ __('messages.catalog') }}</a></li>
-                    <li><a href="/reservasi" class="hover:text-[#D4AF37]">{{ __('messages.reservation') }}</a></li>
+                    <li><a href="/#loyalty-card" class="hover:text-[#D4AF37]">Loyalty Card</a></li>
                     <li><a href="/cek-status" class="hover:text-[#D4AF37]">{{ __('messages.check_status') }}</a></li>
                 </ul>
             </div>
