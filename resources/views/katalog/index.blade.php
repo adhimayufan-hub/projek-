@@ -8,27 +8,21 @@
     $btnClass    = 'w-full min-w-0 px-3 py-2 border border-[#E6DACE] rounded-full bg-white text-xs sm:text-sm text-[#2C1E16] focus:outline-none focus:border-[#7A0F1F] flex items-center justify-between gap-1.5 text-left';
     $menuClass   = 'tt-dd-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-[#E6DACE] rounded-2xl shadow-lg py-1 z-40 max-h-52 overflow-y-auto text-xs sm:text-sm';
 
-    $dropdowns = [
-        ['id' => 'pemain',   'name' => 'pemain',   'label' => __('messages.filter_players'),  'current' => $filters['pemain'] ? (string) $filters['pemain'] : '', 'options' => collect(range(1, 6))->map(fn ($n) => ['value' => (string) $n, 'label' => $n === 6 ? '6+' : (string) $n])],
-        ['id' => 'durasi',   'name' => 'durasi',   'label' => __('messages.filter_duration'),  'current' => (string) ($filters['durasi'] ?? ''),   'options' => collect($durasiList)->map(fn ($d) => ['value' => $d, 'label' => __('messages.dur_' . $d)])],
-        ['id' => 'age',      'name' => 'age',      'label' => __('messages.filter_age'),       'current' => (string) ($filters['age'] ?? ''),      'options' => collect($ageList)->map(fn ($a) => ['value' => $a, 'label' => $a])],
-        ['id' => 'level',    'name' => 'level',    'label' => __('messages.filter_level'),     'current' => (string) ($filters['level'] ?? ''),    'options' => collect($levelList)->map(fn ($l) => ['value' => $l, 'label' => $l])],
-        ['id' => 'type',     'name' => 'type',     'label' => __('messages.filter_type'),      'current' => (string) ($filters['type'] ?? ''),     'options' => collect($typeList)->map(fn ($t) => ['value' => $t, 'label' => $t])],
-        ['id' => 'kategori', 'name' => 'kategori', 'label' => __('messages.filter_category'),  'current' => (string) ($filters['kategori'] ?? ''), 'options' => collect($kategoriList)->map(fn ($k) => ['value' => $k, 'label' => $k])],
-    ];
-
     $diffLabels = [
-        'Easy'    => __('messages.diff_easy'),
-        'Medium'  => __('messages.diff_medium'),
-        'Hard'    => __('messages.diff_hard'),
-        'Veteran' => __('messages.diff_veteran'),
+        'easy'    => __('messages.diff_easy'),
+        'medium'  => __('messages.diff_medium'),
+        'hard'    => __('messages.diff_hard'),
+        'veteran' => __('messages.diff_veteran'),
+        '-'       => '-',
     ];
+
+    $resolveDiff = fn ($val) => $diffLabels[strtolower(trim((string) $val))] ?? $val;
 
     $dropdowns = [
         ['id' => 'pemain',   'name' => 'pemain',   'label' => __('messages.filter_players'),  'current' => $filters['pemain'] ? (string) $filters['pemain'] : '', 'options' => collect(range(1, 6))->map(fn ($n) => ['value' => (string) $n, 'label' => $n === 6 ? '6+' : (string) $n])],
         ['id' => 'durasi',   'name' => 'durasi',   'label' => __('messages.filter_duration'),  'current' => (string) ($filters['durasi'] ?? ''),   'options' => collect($durasiList)->map(fn ($d) => ['value' => $d, 'label' => __('messages.dur_' . $d)])],
         ['id' => 'age',      'name' => 'age',      'label' => __('messages.filter_age'),       'current' => (string) ($filters['age'] ?? ''),      'options' => collect($ageList)->map(fn ($a) => ['value' => $a, 'label' => $a])],
-        ['id' => 'level',    'name' => 'level',    'label' => __('messages.filter_level'),     'current' => (string) ($filters['level'] ?? ''),    'options' => collect($levelList)->map(fn ($l) => ['value' => $l, 'label' => $diffLabels[$l] ?? $l])],
+        ['id' => 'level',    'name' => 'level',    'label' => __('messages.filter_level'),     'current' => (string) ($filters['level'] ?? ''),    'options' => collect($levelList)->map(fn ($l) => ['value' => $l, 'label' => $resolveDiff($l)])],
         ['id' => 'type',     'name' => 'type',     'label' => __('messages.filter_type'),      'current' => (string) ($filters['type'] ?? ''),     'options' => collect($typeList)->map(fn ($t) => ['value' => $t, 'label' => $t])],
         ['id' => 'kategori', 'name' => 'kategori', 'label' => __('messages.filter_category'),  'current' => (string) ($filters['kategori'] ?? ''), 'options' => collect($kategoriList)->map(fn ($k) => ['value' => $k, 'label' => $k])],
     ];
