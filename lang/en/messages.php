@@ -117,6 +117,7 @@ return [
     'footer_hours_weekday' => 'Monday - Thursday: 10:00 - 22:00 WIB',
     'footer_hours_weekend' => 'Friday - Sunday: 10:00 - 00:00 WIB',
     'footer_rights' => 'All rights reserved.',
+    'footer_social' => 'Social Media',
 
     'loyalty_title' => 'Loyalty Card',
     'loyalty_subtitle' => 'Collect stamps and get special rewards!',

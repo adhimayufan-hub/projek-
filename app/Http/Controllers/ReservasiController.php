@@ -9,11 +9,13 @@ use Illuminate\Support\Str;
 
 class ReservasiController extends Controller
 {
-     public function create() {
+    public function create()
+    {
         return view('reservasi.create');
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'no_wa' => 'required|string|max:20',
@@ -24,18 +26,30 @@ class ReservasiController extends Controller
         ]);
 
         // 1: VALIDASI JAM OPERASIONAL
+        // Senin - Kamis (1-4): 10.00 - 22.00 WIB
+        // Jumat - Minggu (5,6,0): 10.00 - 00.00 WIB
         $tanggal = Carbon::parse($request->tanggal);
-        $jam = Carbon::parse($request->jam_mulai);
         $hari = $tanggal->dayOfWeek; // 0=Minggu, 1=Senin, ... 5=Jumat, 6=Sabtu
-        
-        // Senin-Kamis (1-4): Tutup jam 22.00. Jumat-Minggu (5,6,0): Tutup jam 00.00
-        $jamTutup = ($hari >= 1 && $hari <= 4) ? 22 : 24; 
-        if ($jam->hour >= $jamTutup) {
-            return back()->withErrors(['jam_mulai' => __('messages.err_closing_hours', ['hour' => $jamTutup])])->withInput();
+        $jamStr = substr($request->jam_mulai, 0, 5); // format "HH:MM"
+
+        $isWeekend = in_array($hari, [5, 6, 0]);
+
+        if ($isWeekend) {
+            $validJam = ($jamStr >= '10:00' && $jamStr <= '23:59') || $jamStr === '00:00';
+            $jamTutup = 24;
+        } else {
+            $validJam = ($jamStr >= '10:00' && $jamStr <= '22:00');
+            $jamTutup = 22;
+        }
+
+        if (!$validJam) {
+            return back()
+                ->withErrors(['jam_mulai' => __('messages.err_closing_hours', ['hour' => $jamTutup])])
+                ->withInput();
         }
 
         // 2: VALIDASI KAPASITAS MEJA
-        // Total 11 Meja.  
+        // Total 11 Meja.
         // Hitung berapa reservasi yang statusnya Diterima/Pending di tanggal & jam yang bentrok
         $bentrok = Reservasi::where('tanggal', $request->tanggal)
             ->where('jam_mulai', $request->jam_mulai)
@@ -43,7 +57,9 @@ class ReservasiController extends Controller
             ->count();
 
         if ($bentrok >= 11) {
-            return back()->withErrors(['jam_mulai' => __('messages.err_table_full')])->withInput();
+            return back()
+                ->withErrors(['jam_mulai' => __('messages.err_table_full')])
+                ->withInput();
         }
 
         // Simpan Data
@@ -51,7 +67,6 @@ class ReservasiController extends Controller
         $validated['status'] = 'Pending';
 
         $reservasi = Reservasi::create($validated);
-
 
         return redirect()->route('reservasi.invoice', $reservasi->id)
                         ->with('success', 'Reservasi berhasil dibuat!');
@@ -63,14 +78,15 @@ class ReservasiController extends Controller
         return view('reservasi.invoice', compact('reservasi'));
     }
 
-    public function cekForm() {
+    public function cekForm()
+    {
         return view('reservasi.cek');
     }
 
-    public function cekStatus(Request $request) {
+    public function cekStatus(Request $request)
+    {
         $request->validate(['kode_booking' => 'required']);
         $reservasi = Reservasi::where('kode_booking', $request->kode_booking)->first();
         return view('reservasi.cek', compact('reservasi'));
     }
-
 }

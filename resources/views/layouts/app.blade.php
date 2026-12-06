@@ -15,6 +15,20 @@
         /* Animasi & efek tombol ada di resources/css/app.css */
         body { font-family: 'Poppins', sans-serif; background-color: #FDF8F0; color: #2C1E16; }
         h1, h2, h3, h4 { font-family: 'Merriweather', serif; color: #7A0F1F; }
+
+        /* Jaga ukuran logo navbar tetap jelas saat di-scroll */
+        #navbar a[href="/"] img {
+            height: 4rem !important;
+            min-height: 3.5rem !important;
+            width: auto;
+            object-fit: contain;
+        }
+        @media (min-width: 768px) {
+            #navbar a[href="/"] img {
+                height: 5rem !important;
+                min-height: 4rem !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased flex flex-col min-h-screen tt-site">
@@ -25,7 +39,7 @@
             
             <!-- Logo -->
             <a href="/" class="flex items-center gap-3">
-                <img src="{{ asset('images/Red Logo.png') }}" alt="Table Tales Logo" class="h-14 md:h-16 w-auto">
+                <img src="{{ asset('images/Red Logo.png') }}" alt="Table Tales Logo" class="h-16 md:h-20 w-auto object-contain">
             </a>
             
             <!-- Menu Desktop (Tengah) -->
@@ -86,8 +100,8 @@
     </main>
 
     <!-- ================= FOOTER ================= -->
-        <footer class="bg-[#2C1E16] text-gray-300 py-12 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+    <footer class="bg-[#2C1E16] text-gray-300 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-5 gap-8">
 
             <!-- Kolom 1: Brand -->
             <div class="md:col-span-1">
@@ -111,12 +125,54 @@
                 <h4 class="text-white font-bold mb-4">{{ __('messages.footer_contact') }}</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
                     <li>📍 {{ __('messages.footer_city') }}</li>
-                    <li>📞 +62 812-3456-7890</li>
-                    <li>✉️ hello@tabletales.kdr</li>
+                    <li>
+                        <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Table Tales, saya ingin bertanya tentang reservasi.') }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="hover:text-[#D4AF37] transition">
+                            📞 +62 812-3456-7890
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@tabletales.kdr" class="hover:text-[#D4AF37] transition">
+                            ✉️ hello@tabletales.kdr
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            <!-- Kolom 4: Jam Operasional -->
+            <!-- Kolom 4: Sosial Media -->
+            <div>
+                <h4 class="text-white font-bold mb-4">{{ __('messages.footer_social') }}</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li>
+                        <a href="https://www.instagram.com/tabletales.kdr/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram Table Tales"
+                           class="inline-flex items-center gap-2 hover:text-[#D4AF37] transition">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 3.25a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5.5-2.125a1.125 1.125 0 1 1 0 2.25 1.125 1.125 0 0 1 0-2.25Z"/>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.tiktok.com/@tabletales.kdr"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="TikTok Table Tales"
+                           class="inline-flex items-center gap-2 hover:text-[#D4AF37] transition">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Kolom 5: Jam Operasional -->
             <div>
                 <h4 class="text-white font-bold mb-4">{{ __('messages.footer_hours') }}</h4>
                 <ul class="space-y-2 text-sm text-gray-400">

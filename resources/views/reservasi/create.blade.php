@@ -26,7 +26,10 @@
             </div>
             <div>
                 <label class="block font-medium mb-2">{{ __('messages.time') }} *</label>
-                <input type="time" name="jam_mulai" value="{{ old('jam_mulai') }}" required class="w-full border rounded-lg p-3 focus:border-maroon outline-none">
+                <input type="time" id="jam_mulai" name="jam_mulai" value="{{ old('jam_mulai') }}" min="10:00" max="22:00" required class="w-full border rounded-lg p-3 focus:border-maroon outline-none">
+                <small id="info-jam-buka" class="block text-xs text-gray-500 mt-1">
+                    Senin–Kamis: 10.00 – 22.00 WIB | Jumat–Minggu: 10.00 – 00.00 WIB
+                </small>
             </div>
             <div>
                 <label class="block font-medium mb-2">{{ __('messages.visit_type') }} *</label>
@@ -45,4 +48,39 @@
         <button type="submit" class="w-full bg-maroon hover:bg-maroon-hover text-white font-bold py-4 rounded-xl mt-8 transition">{{ __('messages.submit_reservation') }}</button>
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const inputTanggal = document.querySelector('input[name="tanggal"]');
+    const inputJam = document.getElementById('jam_mulai');
+    const infoJam = document.getElementById('info-jam-buka');
+
+    if (!inputTanggal || !inputJam) return;
+
+    function updateBatasJam() {
+        if (!inputTanggal.value) {
+            inputJam.min = '10:00';
+            inputJam.max = '22:00';
+            if (infoJam) infoJam.textContent = 'Senin–Kamis: 10.00 – 22.00 WIB | Jumat–Minggu: 10.00 – 00.00 WIB';
+            return;
+        }
+
+        const date = new Date(inputTanggal.value + 'T00:00:00');
+        const day = date.getDay(); // 0=Minggu, 1=Senin, ..., 5=Jumat, 6=Sabtu
+        const isWeekend = (day === 0 || day === 5 || day === 6);
+
+        inputJam.min = '10:00';
+        if (isWeekend) {
+            inputJam.max = '23:59';
+            if (infoJam) infoJam.textContent = 'Jumat–Minggu: 10.00 – 00.00 WIB';
+        } else {
+            inputJam.max = '22:00';
+            if (infoJam) infoJam.textContent = 'Senin–Kamis: 10.00 – 22.00 WIB';
+        }
+    }
+
+    inputTanggal.addEventListener('change', updateBatasJam);
+    updateBatasJam();
+});
+</script>
 @endsection
