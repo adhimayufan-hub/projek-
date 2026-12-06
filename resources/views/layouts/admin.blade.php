@@ -30,7 +30,8 @@
     </style>
 
 </head>
-<body class="antialiased flex h-screen overflow-hidden">
+<body  class="antialiased flex h-screen overflow-hidden">
+    @include('partials.admin-transition', ['mode' => 'enter'])
 
     <!-- Lapisan Gelap (Backdrop) Sidebar di Layar Kecil -->
     <div id="admin-sidebar-backdrop"

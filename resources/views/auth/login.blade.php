@@ -115,6 +115,8 @@
         </div>
     </div>
 
+@include('partials.admin-transition', ['mode' => 'login'])
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const passwordInput = document.getElementById('password');
@@ -132,6 +134,5 @@
             });
         });
     </script>
-
 </body>
 </html>
