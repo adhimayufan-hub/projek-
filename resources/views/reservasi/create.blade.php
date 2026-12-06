@@ -39,7 +39,7 @@
             </div>
             <div>
                 <label class="block font-medium mb-2">{{ __('messages.num_people') }} *</label>
-                <input type="number" name="jumlah_orang" value="{{ old('jumlah_orang', 2) }}" min="1" max="10" required class="w-full border rounded-lg p-3 focus:border-maroon outline-none">
+                <input type="number" name="jumlah_orang" value="{{ old('jumlah_orang', 1) }}" min="1" max="10" required class="w-full border rounded-lg p-3 focus:border-maroon outline-none">
             </div>
         </div>
         <button type="submit" class="w-full bg-maroon hover:bg-maroon-hover text-white font-bold py-4 rounded-xl mt-8 transition">{{ __('messages.submit_reservation') }}</button>
