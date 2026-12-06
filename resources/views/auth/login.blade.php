@@ -114,6 +114,7 @@
             </p>
         </div>
     </div>
+
 @include('partials.admin-transition', ['mode' => 'login'])
 
     <script>
