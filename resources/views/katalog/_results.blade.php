@@ -1,5 +1,14 @@
 {{-- Bagian ini di-render ulang oleh pencarian live (lihat index.blade.php) --}}
-@php $adaFilter = collect($filters ?? [])->filter()->isNotEmpty(); @endphp
+@php
+    $adaFilter = collect($filters ?? [])->filter()->isNotEmpty();
+    $diffLabels = [
+        'easy'    => __('messages.diff_easy'),
+        'medium'  => __('messages.diff_medium'),
+        'hard'    => __('messages.diff_hard'),
+        'veteran' => __('messages.diff_veteran'),
+        '-'       => '-',
+    ];
+@endphp
 
 <style>
     .tt-game-card {
@@ -21,6 +30,11 @@
 <!-- Grid Katalog Game (2 kolom di HP, 2 di sm, 3 di md, 4 di lg) -->
 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
     @forelse($games as $game)
+        @php
+            $diffKey = strtolower(trim((string) ($game->difficulty ?? '')));
+            $diffText = $diffLabels[$diffKey] ?? $game->difficulty;
+        @endphp
+
         <!-- Membungkus seluruh kartu dengan tag <a> -->
         <a href="{{ route('katalog.show', $game->id) }}"
            class="tt-game-card group min-w-0 block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 game-card-hover animate-fade-in-up">
@@ -47,7 +61,7 @@
                 <p class="text-xs sm:text-sm text-[#8B6E5A] mt-1.5 sm:mt-2 leading-relaxed">
                     👥 {{ $game->min_pemain }}-{{ $game->max_pemain }} {{ __('messages.players') }} <br>
                     ⏱ {{ $game->durasi_menit }} {{ __('messages.minutes') }} <br>
-                    🎂 {{ $game->age }} | ⚙️ {{ $game->difficulty }} <br>
+                    🎂 {{ $game->age }} | ⚙️ {{ $diffText }} <br>
                     🏷️ {{ $game->type }}
                 </p>
             </div>
