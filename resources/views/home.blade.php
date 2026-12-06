@@ -13,7 +13,7 @@
                 </p>
                 <div class="flex gap-4">
                     <a href="/reservasi" class="btn-maroon px-8 py-3 rounded-full font-semibold">{{ __('messages.book_now') }}</a>
-                    <a href="/katalog" class="border-2 border-[#7A0F1F] text-[#7A0F1F] hover:bg-[#7A0F1F] hover:text-white px-8 py-3 rounded-full font-semibold transition">{{ __('messages.view_collection') }}</a>
+                    <a href="/katalog" class="btn-outline-shine border-2 border-[#7A0F1F] text-[#7A0F1F] hover:bg-[#7A0F1F] hover:text-white px-8 py-3 rounded-full font-semibold transition">{{ __('messages.view_collection') }}</a>
                 </div>
             </div>
             <div class="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">

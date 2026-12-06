@@ -59,6 +59,26 @@
 .btn-maroon:hover::after,
 .tt-site main form button[type="submit"]:hover::after { left: 125%; }
 
+/* kilatan cahaya untuk tombol outline (Lihat Koleksi) */
+.btn-outline-shine {
+    position: relative;
+    overflow: hidden;
+    transition: background-color .15s ease, color .15s ease;
+}
+.btn-outline-shine::after {
+    content: '';
+    position: absolute; top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg);
+    transition: none;               /* tidak ada sapuan balik saat kursor keluar */
+    pointer-events: none;
+}
+.btn-outline-shine:hover::after {
+    left: 125%;
+    transition: left .6s ease .1s;  /* tunggu latar maroon dulu (.1s), baru kilau lewat */
+}
+
 /* denyut halus pada tombol "Reservasi Sekarang" di navbar */
 .btn-pulse { animation: ringPulse 2.4s ease-out infinite; }
 .btn-pulse:hover { animation: none; }
