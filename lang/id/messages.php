@@ -84,6 +84,7 @@ return [
     'footer_hours_weekday' => 'Senin - Kamis: 10.00 - 22.00 WIB',
     'footer_hours_weekend' => 'Jumat - Minggu: 10.00 - 00.00 WIB',
     'footer_rights' => 'Hak cipta dilindungi.',
+    'footer_social' => 'Media Sosial',
 
     'loyalty_title' => 'Loyalty Card',
     'loyalty_subtitle' => 'Kumpulkan stamp dan dapatkan hadiah spesial!',
